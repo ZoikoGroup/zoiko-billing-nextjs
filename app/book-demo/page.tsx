@@ -1,19 +1,12 @@
 import { inter, plusJakartaSans } from "@/styles/fonts";
 
-import { BookDemoForm, DemoAside, TrustBar } from "@/components/book-demo";
-import type { DemoStep } from "@/components/book-demo/types";
+import { Suspense } from "react";
 
-function parseStep(value?: string): DemoStep {
-  return value === "2" ? 2 : value === "3" ? 3 : 1;
-}
+import { DemoAside, TrustBar } from "@/components/book-demo";
+import BookDemoFromUrl from "@/components/url-params/BookDemoFromUrl";
 
-export default async function BookDemoPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ step?: string }>;
-}) {
-  // ?step=2|3 opens a later step directly, for review.
-  const { step } = await searchParams;
+export default function BookDemoPage() {
+  // ?step=2|3 opens a later step directly (read in the browser, see BookDemoFromUrl).
 
   return (
     <main
@@ -51,7 +44,9 @@ export default async function BookDemoPage({
         <div className="relative mx-auto flex w-full max-w-[1480px] flex-col gap-11 px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-12 lg:px-7">
           <div className="flex flex-col items-start gap-10 lg:flex-row lg:gap-14">
             <DemoAside />
-            <BookDemoForm initialStep={parseStep(step)} />
+            <Suspense fallback={null}>
+              <BookDemoFromUrl />
+            </Suspense>
           </div>
 
           <TrustBar />

@@ -1,7 +1,9 @@
 import { inter } from "@/styles/fonts";
 import Link from "next/link";
+import { Suspense } from "react";
 
-import { SignInAside, SignInCard, TrustBar } from "@/components/sign-in";
+import { SignInAside, TrustBar } from "@/components/sign-in";
+import SignInFromUrl from "@/components/url-params/SignInFromUrl";
 
 const FOOTER_LINKS = [
   { label: "Privacy", href: "/privacy-policy" },
@@ -10,21 +12,8 @@ const FOOTER_LINKS = [
   { label: "Help", href: "/help-center" },
 ];
 
-const STEPS = ["email", "password", "otp", "done"] as const;
-
-type StepParam = (typeof STEPS)[number];
-
-function parseStep(value?: string): StepParam {
-  return STEPS.includes(value as StepParam) ? (value as StepParam) : "email";
-}
-
-export default async function SignInPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ step?: string }>;
-}) {
-  // ?step=password|otp|done opens a later step directly, for review.
-  const { step } = await searchParams;
+export default function SignInPage() {
+  // ?step=password|otp|done opens a later step (read in the browser, see SignInFromUrl).
 
   return (
     <main
@@ -72,7 +61,9 @@ export default async function SignInPage({
                 ← Back to website
               </Link>
 
-              <SignInCard initialStep={parseStep(step)} />
+              <Suspense fallback={null}>
+                <SignInFromUrl />
+              </Suspense>
 
               <div className="flex justify-center gap-5 pt-2">
                 {FOOTER_LINKS.map(({ label, href }) => (
