@@ -1,30 +1,13 @@
 import { inter } from "@/styles/fonts";
 import Link from "next/link";
+import { Suspense } from "react";
 
-import {
-  CreateAccountAside,
-  CreateAccountForm,
-  TrustBar,
-} from "@/components/create-account";
+import { CreateAccountAside, TrustBar } from "@/components/create-account";
+import CreateAccountFromUrl from "@/components/url-params/CreateAccountFromUrl";
 import { ArrowLeftIcon } from "@/components/create-account/icons";
 
-const SCREENS = ["account", "verify", "workspace", "checkout", "success"] as const;
-
-type ScreenParam = (typeof SCREENS)[number];
-
-function parseScreen(value?: string): ScreenParam {
-  return SCREENS.includes(value as ScreenParam)
-    ? (value as ScreenParam)
-    : "account";
-}
-
-export default async function CreateAccountPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ step?: string }>;
-}) {
-  // ?step=verify|workspace|checkout|success opens a later screen, for review.
-  const { step } = await searchParams;
+export default function CreateAccountPage() {
+  // ?step=verify|workspace|checkout|success opens a later screen (read in the browser, see CreateAccountFromUrl).
 
   return (
     <main
@@ -63,7 +46,9 @@ export default async function CreateAccountPage({
           <CreateAccountAside />
 
           <div className="flex w-full min-w-0 flex-col lg:flex-1">
-            <CreateAccountForm initialScreen={parseScreen(step)} />
+            <Suspense fallback={null}>
+              <CreateAccountFromUrl />
+            </Suspense>
 
             <Link
               href="/"

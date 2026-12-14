@@ -57,4 +57,8 @@ pipeline {
       }
     }
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> fec1bfa0bacd8ebb7440fb8c8497f3400c6eeadd
