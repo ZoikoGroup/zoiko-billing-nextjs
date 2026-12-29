@@ -40,7 +40,7 @@ const linkGroups: LinkGroup[] = [
       ["Billing Schedules", "/billing-schedules"],
       ["Documents & Delivery", "/documents-and-delivery"],
       ["Accounts Receivable", "/accounts-receivable"],
-      ["Payments & Reconciliation", "/payments-and-reconciliation"],
+      ["Payments & Reconciliation", "/payments-and-reconcilliation"],
       ["Outstanding Balances", "/outstanding-balances"],
     ],
   },
@@ -162,7 +162,7 @@ const linkGroups: LinkGroup[] = [
   {
     title: "Legal & Corporate",
     links: [
-      ["Terms of Use", "/terms-of-use"],
+      ["Terms of Use", "/terms-of-user"],
       ["Privacy Policy", "/privacy-policy"],
       ["Cookie Policy", "/cookie-policy"],
       ["Acceptable Use Policy", "/acceptable-use-policy"],
@@ -242,7 +242,7 @@ const socials = [
 
 const legalLinks: LinkItem[] = [
   ["Privacy Policy", "/privacy-policy"],
-  ["Website Terms", "/terms-of-use"],
+  ["Website Terms", "/terms-of-user"],
   ["Cookie Policy", "/cookie-policy"],
   ["Cookie Settings", "/cookie-policy#settings"],
   ["Accessibility", "/accessibility"],

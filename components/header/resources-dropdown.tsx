@@ -45,7 +45,7 @@ const EVALUATE_ITEMS: MenuItem[] = [
 const HELP_ITEMS: MenuItem[] = [
   { title: 'Help Centre',  href: '/help-center', icon: HelpCircle },
   { title: 'Documentation', href: '/documentation', icon: BookOpen },
-  { title: 'Release Notes',  href: '/releases', icon: Bell },
+  { title: 'Release Notes',  href: '/product-updates', icon: Bell },
   { title: 'System Status',  href: '/system-status', icon: Activity },
   { title: 'Contact Support',  href: '/contact-support', icon: Headphones },
 ];
