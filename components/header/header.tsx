@@ -6,6 +6,8 @@ import Script from "next/script";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ChevronDown, Globe, Search } from "lucide-react";
 
+import { inter } from "@/styles/fonts";
+
 import ProductDropdown from "./product-dropdown";
 import SolutionsDropdown from "./solutions-dropdown";
 import GlobalBillingDropdown from "./global-billing-dropdown";
@@ -149,7 +151,7 @@ function UsFlag() {
 
 function TopBar() {
   return (
-    <div className="w-full bg-[#092442] text-white">
+    <div className={`${inter.className} w-full bg-[#092442] text-white`}>
       <div
         className="
           mx-auto
@@ -502,7 +504,8 @@ function HeaderNavigationInner({
       <TopBar />
 
       <header
-        className="
+        className={`
+          ${inter.className}
           sticky
           top-0
           z-50
@@ -515,7 +518,7 @@ function HeaderNavigationInner({
           dark:border-gray-800
           dark:bg-gray-900
           dark:text-white
-        "
+        `}
       >
         {/* ======================================================= */}
         {/* HEADER MAIN                                             */}
@@ -576,7 +579,7 @@ function HeaderNavigationInner({
                 return (
                   <div
                     key={item.label}
-                    className="relative py-2"
+                    className="relative flex py-2"
                     onMouseEnter={() => openDropdown(dropdown)}
                     onMouseLeave={closeDropdown}
                   >
