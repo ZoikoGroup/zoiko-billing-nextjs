@@ -1,274 +1,160 @@
-const stages = [
+"use client";
+
+import { Fragment, useState } from "react";
+import {
+  ArrowRight,
+  Eye,
+  Hash,
+  PenLine,
+  Send,
+  Undo2,
+  UserRoundCheck,
+  type LucideIcon,
+} from "lucide-react";
+
+import { Note, SectionHeading, Status, type Tone } from "./shared";
+import styles from "./invoices.module.css";
+
+const steps: { icon: LucideIcon; title: string; note: string; text: string }[] = [
   {
-    number: "01",
-    title: "Draft before issue",
-    description:
-      "Preparation is a separate state with no issued number or delivery implication.",
+    icon: PenLine,
+    title: "Draft",
+    note: "Editable · not sent",
+    text: "The invoice is prepared and can still be edited. It has no issued number yet and has not been sent.",
   },
   {
-    number: "02",
-    title: "Meaningful review",
-    description:
-      "Configured documents and exceptions route for a real approval decision.",
+    icon: Eye,
+    title: "Review",
+    note: "Where approval is configured",
+    text: "The draft is routed to the roles your organization configures. A reviewer can approve it or return it for rework.",
   },
   {
-    number: "03",
-    title: "Issued version and numbering",
-    description:
-      "The issued document keeps its version, number, issuer and issue time.",
+    icon: UserRoundCheck,
+    title: "Approved",
+    note: "Recorded with approver and time",
+    text: "The approval is recorded with who approved the invoice and when. The invoice is ready to be issued.",
   },
   {
-    number: "04",
-    title: "Delivery is separate",
-    description:
-      "Issue state and delivery state are tracked independently of each other.",
+    icon: Hash,
+    title: "Issued",
+    note: "Number and version fixed",
+    text: "The invoice receives its number and version. From here it is not edited; changes are made through linked documents.",
   },
   {
-    number: "05",
-    title: "Correction by relationship",
-    description:
-      "Issued documents are corrected through governed related documents, not edits.",
+    icon: Send,
+    title: "Delivery outcome",
+    note: "Separate delivery state",
+    text: "Delivery is tracked on its own, for example as pending, delivered or failed. Delivered does not mean paid.",
   },
   {
-    number: "06",
-    title: "Availability varies",
-    description:
-      "Plan, entity, provider, currency and jurisdiction all affect what is available.",
+    icon: Undo2,
+    title: "Related correction",
+    note: "Original preserved",
+    text: "A correction is made with a linked credit note that references the invoice. The original stays unchanged.",
+  },
+];
+
+const tracks: { title: string; states: [Tone, string][]; text: string }[] = [
+  {
+    title: "Invoice state",
+    states: [
+      ["gray", "Draft"],
+      ["blue", "Issued"],
+      ["blue", "Corrected"],
+    ],
+    text: "The document itself.",
+  },
+  {
+    title: "Payment state",
+    states: [
+      ["gray", "Unallocated"],
+      ["amber", "Partially allocated"],
+      ["green", "Paid in full"],
+    ],
+    text: "Covered under Payments & reconciliation.",
+  },
+  {
+    title: "Receivable state",
+    states: [
+      ["amber", "Outstanding"],
+      ["red", "Overdue"],
+      ["green", "Settled"],
+    ],
+    text: "Covered under Accounts receivable.",
   },
 ];
 
 export default function InvoiceLifecycle() {
+  const [active, setActive] = useState(0);
+  const step = steps[active];
+  const ActiveIcon = step.icon;
+
   return (
-    <section className="w-full bg-[#f7f8fa]">
-      <div
-        className="
-          mx-auto
-          flex
-          w-full
-          max-w-[1440px]
-          flex-col
-          items-start
-          px-5
-          py-14
+    <section
+      id="invoice-lifecycle"
+      className={`${styles.section} ${styles.soft} ${styles.anchor}`}
+    >
+      <div className={styles.container}>
+        <SectionHeading
+          centered
+          eyebrow="Invoice lifecycle"
+          title="From draft to correction, one step at a time."
+          text="Select a step to see what it means. Payment and receivable states run alongside — they are never the same thing as the invoice state."
+        />
 
-          sm:px-8
-          sm:py-16
-
-          md:px-10
-          md:py-20
-
-          lg:px-14
-
-          xl:px-20
-        "
-      >
-        <div
-          className="
-            mx-auto
-            flex
-            w-full
-            max-w-[1220px]
-            flex-col
-            items-start
-            gap-8
-
-            sm:gap-10
-
-            md:gap-11
-          "
-        >
-          {/* LIFECYCLE */}
-          <div
-            className="
-              w-full
-              overflow-hidden
-              rounded-2xl
-              border
-              border-[#dfe5ee]
-              bg-[#e5e7eb]
-              shadow-[0_1px_2px_rgba(15,23,42,0.04)]
-            "
-          >
-            {/* DESKTOP / TABLET */}
-            <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-6">
-              {stages.map((stage, index) => (
-                <div
-                  key={stage.number}
-                  className={`
-                    flex
-                    min-h-[225px]
-                    flex-col
-                    items-start
-                    bg-white
-                    px-5
-                    pb-8
-                    pt-5
-                    ${index !== stages.length - 1 ? "border-r border-[#e5e7eb]" : ""}
-                  `}
-                >
-                  {/* NUMBER */}
-                  <div className="flex w-full flex-col items-start">
-                    <span
-                      className="
-                        text-[10px]
-                        font-normal
-                        leading-4
-                        tracking-wide
-                        text-[#5c83aa]
-                      "
-                    >
-                      {stage.number}
-                    </span>
-                  </div>
-
-                  {/* TITLE */}
-                  <div className="flex w-full flex-col items-start pb-1 pt-2">
-                    <h3
-                      className="
-                        !m-0
-                        text-base
-                        font-semibold
-                        leading-5
-                        tracking-[-0.01em]
-                        text-[#091127]
-                      "
-                    >
-                      {stage.title}
-                    </h3>
-                  </div>
-
-                  {/* DESCRIPTION */}
-                  <p
-                    className="
-                      !m-0
-                      mt-1
-                      text-sm
-                      font-normal
-                      leading-5
-                      text-[#5d7192]
-                    "
-                  >
-                    {stage.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* MOBILE */}
-            <div className="flex flex-col md:hidden">
-              {stages.map((stage, index) => (
-                <div
-                  key={stage.number}
-                  className={`
-                    flex
-                    flex-col
-                    items-start
-                    bg-white
-                    px-5
-                    py-5
-                    ${index !== stages.length - 1 ? "border-b border-[#e5e7eb]" : ""}
-                  `}
-                >
-                  {/* NUMBER */}
-                  <span
-                    className="
-                      text-[10px]
-                      font-normal
-                      leading-4
-                      tracking-wide
-                      text-[#5c83aa]
-                    "
-                  >
-                    {stage.number}
-                  </span>
-
-                  {/* TITLE */}
-                  <h3
-                    className="
-                      !m-0
-                      mt-2
-                      text-base
-                      font-semibold
-                      leading-5
-                      tracking-[-0.01em]
-                      text-[#091127]
-                    "
-                  >
-                    {stage.title}
-                  </h3>
-
-                  {/* DESCRIPTION */}
-                  <p
-                    className="
-                      !m-0
-                      mt-2
-                      text-sm
-                      font-normal
-                      leading-6
-                      text-[#5d7192]
-                    "
-                  >
-                    {stage.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* OPERATING BOUNDARY */}
-          <div
-            className="
-              w-full
-              rounded-r-2xl
-              border-l-[3px]
-              border-[#5c83aa]
-              bg-[#f7f8fa]
-              px-5
-              py-6
-
-              sm:px-6
-              sm:py-7
-
-              md:px-7
-            "
-          >
-            {/* LABEL */}
-            <div className="flex w-full flex-col items-start">
-              <span
-                className="
-                  text-[10px]
-                  font-normal
-                  uppercase
-                  leading-4
-                  tracking-wide
-                  text-[#5c83aa]
-                "
+        <ol className={styles.steps}>
+          {steps.map(({ icon: Icon, title, note }, index) => (
+            <li key={title}>
+              <button
+                type="button"
+                className={styles.step}
+                aria-pressed={index === active}
+                aria-controls="invoice-step-detail"
+                onClick={() => setActive(index)}
               >
-                Operating boundary
-              </span>
-            </div>
+                <span className={styles.stepIcon}>
+                  <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
+                  <span className={styles.stepNumber}>{index + 1}</span>
+                </span>
+                <span className={styles.stepTitle}>{title}</span>
+                <span className={styles.stepNote}>{note}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
 
-            {/* DESCRIPTION */}
-            <p
-              className="
-                !m-0
-                mt-2
-                max-w-[900px]
-                text-sm
-                font-normal
-                leading-6
-                text-[#091127]
-
-                sm:text-base
-                sm:leading-7
-              "
-            >
-              Zoiko Billing does not claim universal legal validity,
-              electronic-invoicing clearance, tax correctness or guaranteed
-              delivery. Document controls support your finance process; they
-              are not a substitute for legal, tax or accounting review.
-            </p>
+        <div
+          id="invoice-step-detail"
+          className={styles.stepDetail}
+          aria-live="polite"
+        >
+          <span className={styles.stepDetailIcon}>
+            <ActiveIcon size={22} strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className={styles.h3}>
+              {active + 1} · {step.title}
+            </h3>
+            <p className={styles.body}>{step.text}</p>
+            <Note tone="amber">{step.note}</Note>
           </div>
+        </div>
+
+        <div className={styles.tracks}>
+          {tracks.map((track) => (
+            <div key={track.title} className={styles.track}>
+              <h3 className={styles.label}>{track.title}</h3>
+              <div className={styles.trackStates}>
+                {track.states.map(([tone, label], index) => (
+                  <Fragment key={label}>
+                    {index > 0 && <ArrowRight size={15} aria-hidden="true" />}
+                    <Status tone={tone}>{label}</Status>
+                  </Fragment>
+                ))}
+              </div>
+              <p className={styles.small}>{track.text}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

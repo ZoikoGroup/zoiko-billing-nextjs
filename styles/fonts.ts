@@ -39,3 +39,10 @@ export const barlowCondensed = localFont({
   display: "swap",
   variable: "--font-barlow",
 });
+
+export const jetBrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-Variable-latin.woff2",
+  weight: "400 700",
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
