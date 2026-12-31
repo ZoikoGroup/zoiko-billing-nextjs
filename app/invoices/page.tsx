@@ -1,33 +1,41 @@
+import type { Metadata } from "next";
+
 import {
-  CreditNotes,
+  Availability,
+  CapabilityOverview,
   DocumentAnatomy,
-  DocumentLifecycle,
-  GlobalContext,
+  Governance,
   InvoiceLifecycle,
+  InvoicesCta,
   InvoicesFAQ,
   InvoicesHero,
-  InvoicesNextStep,
-  IssueControls,
-  PaymentAndBalance,
-  SourcesAndHandoffs,
-  TrustPrivacySecurity,
+  MoreInProduct,
+  ProductProof,
 } from "@/components/invoices";
+import styles from "@/components/invoices/invoices.module.css";
+import { inter, jetBrainsMono, plusJakartaSans } from "@/styles/fonts";
+
+export const metadata: Metadata = {
+  title: "Invoices | Zoiko Billing",
+  description:
+    "Manage invoice preparation, approval, issue, delivery and governed corrections with traceable history.",
+};
 
 export default function Page() {
   return (
-    <main className="w-full">
+    <div
+      className={`${inter.className} ${plusJakartaSans.variable} ${jetBrainsMono.variable} ${styles.page}`}
+    >
       <InvoicesHero />
+      <CapabilityOverview />
       <InvoiceLifecycle />
-      <DocumentLifecycle />
       <DocumentAnatomy />
-      <IssueControls />
-      <CreditNotes />
-      <PaymentAndBalance />
-      <GlobalContext />
-      <SourcesAndHandoffs />
-      <TrustPrivacySecurity />
+      <Governance />
+      <ProductProof />
+      <Availability />
       <InvoicesFAQ />
-      <InvoicesNextStep />
-    </main>
+      <MoreInProduct />
+      <InvoicesCta />
+    </div>
   );
 }
